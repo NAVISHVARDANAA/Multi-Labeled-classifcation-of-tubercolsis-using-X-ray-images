@@ -1,0 +1,279 @@
+{
+  "created_utc": "2026-10-04T12:52:18Z",
+  "task": "tb_dataset_label_vs_normal",
+  "clinical_validated": false,
+  "architecture": "Frozen ImageNet ResNet18 backbone; trained standardized L2 logistic head",
+  "seed": 20261004,
+  "dataset_url": "https://www.kaggle.com/datasets/tawsifurrahman/tuberculosis-tb-chest-xray-dataset",
+  "archive_sha256": "8f0964296531f2a88b84b8df0ab97d4bb7eb72b74a86291d2515529e68302489",
+  "audit": {
+    "original_images": 4200,
+    "exact_duplicates_removed": 6,
+    "conflicting_exact_labels_excluded": 0,
+    "retained_images": 4194,
+    "perceptual_groups": 3348,
+    "phash_hamming_distance": 6,
+    "patient_ids_available": false
+  },
+  "split": {
+    "train": 2684,
+    "validation": 671,
+    "test": 839,
+    "unit": "exact-deduplicated images with near-duplicate groups; no verified patient IDs"
+  },
+  "source_counts": {
+    "http://tuberculosis.by/": {
+      "1": 305
+    },
+    "https://www.kaggle.com/c/rsna-pneumonia-detection-challenge/data": {
+      "0": 3094
+    },
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4256233/": {
+      "0": 406,
+      "1": 389
+    }
+  },
+  "selection": {
+    "candidates": [
+      {
+        "C": 0.001,
+        "validation_auroc": 0.9973133848133848,
+        "iterations": 16
+      },
+      {
+        "C": 0.01,
+        "validation_auroc": 0.9982303732303732,
+        "iterations": 25
+      },
+      {
+        "C": 0.1,
+        "validation_auroc": 0.9984234234234234,
+        "iterations": 30
+      },
+      {
+        "C": 1.0,
+        "validation_auroc": 0.998568211068211,
+        "iterations": 35
+      },
+      {
+        "C": 10.0,
+        "validation_auroc": 0.9980212355212355,
+        "iterations": 19
+      }
+    ],
+    "selected_C": 1.0,
+    "selection": "validation AUROC; smallest C breaks ties",
+    "threshold_selection": "validation Youden J"
+  },
+  "test": {
+    "images": 839,
+    "normal": 700,
+    "tb_label": 139,
+    "threshold": 0.1281167141085636,
+    "accuracy": 0.9904648390941597,
+    "accuracy_95ci_wilson_image_level": [
+      0.9812982227003268,
+      0.9951606253866476
+    ],
+    "sensitivity": 0.9784172661870504,
+    "sensitivity_95ci_wilson_image_level": [
+      0.9384690385323257,
+      0.992633185556215
+    ],
+    "specificity": 0.9928571428571429,
+    "specificity_95ci_wilson_image_level": [
+      0.983389156548705,
+      0.9969452516518496
+    ],
+    "precision": 0.9645390070921985,
+    "f1": 0.9714285714285714,
+    "auroc": 0.9987769784172662,
+    "average_precision": 0.9953352964582766,
+    "always_normal_accuracy": 0.834326579261025,
+    "confusion_matrix": {
+      "tn": 695,
+      "fp": 5,
+      "fn": 3,
+      "tp": 136
+    }
+  },
+  "test_by_source": {
+    "http://tuberculosis.by/": {
+      "images": 61,
+      "normal": 0,
+      "tb_label": 61,
+      "threshold": 0.1281167141085636,
+      "accuracy": 0.9672131147540983,
+      "accuracy_95ci_wilson_image_level": [
+        0.8881050958050438,
+        0.9909621096016377
+      ],
+      "sensitivity": 0.9672131147540983,
+      "sensitivity_95ci_wilson_image_level": [
+        0.8881050958050438,
+        0.9909621096016377
+      ],
+      "specificity": null,
+      "specificity_95ci_wilson_image_level": null,
+      "precision": 1.0,
+      "f1": 0.9833333333333333,
+      "auroc": null,
+      "average_precision": null,
+      "always_normal_accuracy": 0.0,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 0,
+        "fn": 2,
+        "tp": 59
+      }
+    },
+    "https://www.kaggle.com/c/rsna-pneumonia-detection-challenge/data": {
+      "images": 619,
+      "normal": 619,
+      "tb_label": 0,
+      "threshold": 0.1281167141085636,
+      "accuracy": 0.9951534733441034,
+      "accuracy_95ci_wilson_image_level": [
+        0.9858486914130455,
+        0.9983504034267099
+      ],
+      "sensitivity": null,
+      "sensitivity_95ci_wilson_image_level": null,
+      "specificity": 0.9951534733441034,
+      "specificity_95ci_wilson_image_level": [
+        0.9858486914130455,
+        0.9983504034267099
+      ],
+      "precision": 0.0,
+      "f1": 0.0,
+      "auroc": null,
+      "average_precision": null,
+      "always_normal_accuracy": 1.0,
+      "confusion_matrix": {
+        "tn": 616,
+        "fp": 3,
+        "fn": 0,
+        "tp": 0
+      }
+    },
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4256233/": {
+      "images": 159,
+      "normal": 81,
+      "tb_label": 78,
+      "threshold": 0.1281167141085636,
+      "accuracy": 0.9811320754716981,
+      "accuracy_95ci_wilson_image_level": [
+        0.9460013803642149,
+        0.9935627890311809
+      ],
+      "sensitivity": 0.9871794871794872,
+      "sensitivity_95ci_wilson_image_level": [
+        0.930891429982978,
+        0.9977332682461664
+      ],
+      "specificity": 0.9753086419753086,
+      "specificity_95ci_wilson_image_level": [
+        0.9143727407780347,
+        0.9932024125763359
+      ],
+      "precision": 0.9746835443037974,
+      "f1": 0.9808917197452229,
+      "auroc": 0.9987337765115543,
+      "average_precision": 0.998807394156231,
+      "always_normal_accuracy": 0.5094339622641509,
+      "confusion_matrix": {
+        "tn": 79,
+        "fp": 2,
+        "fn": 1,
+        "tp": 77
+      }
+    }
+  },
+  "source_held_out_challenge_separate_classifier": {
+    "images": 795,
+    "normal": 406,
+    "tb_label": 389,
+    "threshold": 0.026207424833177364,
+    "accuracy": 0.9710691823899371,
+    "accuracy_95ci_wilson_image_level": [
+      0.9569620911797985,
+      0.9806457304093894
+    ],
+    "sensitivity": 0.9562982005141388,
+    "sensitivity_95ci_wilson_image_level": [
+      0.9311340924151191,
+      0.9725383485377942
+    ],
+    "specificity": 0.9852216748768473,
+    "specificity_95ci_wilson_image_level": [
+      0.9681375259471358,
+      0.9932098231807992
+    ],
+    "precision": 0.9841269841269841,
+    "f1": 0.970013037809648,
+    "auroc": 0.9946053414717541,
+    "average_precision": 0.9954316450873835,
+    "always_normal_accuracy": 0.5106918238993711,
+    "confusion_matrix": {
+      "tn": 400,
+      "fp": 6,
+      "fn": 17,
+      "tp": 372
+    },
+    "train_images": 2264,
+    "validation_images": 567,
+    "source_held_out": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4256233/",
+    "selection": {
+      "candidates": [
+        {
+          "C": 0.001,
+          "validation_auroc": 0.9898520811833506,
+          "iterations": 15
+        },
+        {
+          "C": 0.01,
+          "validation_auroc": 0.9938424492604059,
+          "iterations": 24
+        },
+        {
+          "C": 0.1,
+          "validation_auroc": 0.9957000343997248,
+          "iterations": 29
+        },
+        {
+          "C": 1.0,
+          "validation_auroc": 0.9962848297213622,
+          "iterations": 28
+        },
+        {
+          "C": 10.0,
+          "validation_auroc": 0.9981424148606811,
+          "iterations": 19
+        }
+      ],
+      "selected_C": 10.0,
+      "selection": "validation AUROC; smallest C breaks ties",
+      "threshold_selection": "validation Youden J"
+    },
+    "limitation": "Training class is confounded with source: RSNA normal, Belarus TB-label."
+  },
+  "export_max_probability_difference": 4.4055465603376476e-07,
+  "model_sha256": "e9bf5e07306cfd50866454ac1406d815e6a23633cd71e135748bb28f3626a171",
+  "runtime": {
+    "python": "3.12.14",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "sklearn": "1.8.0",
+    "device": "cpu"
+  },
+  "elapsed_seconds": 140,
+  "limitations": [
+    "Image-level study; repeated patients cannot be ruled out.",
+    "No external clinical validation; class/source confounding can inflate scores.",
+    "Perceptual-hash screening does not catch every near duplicate.",
+    "Wilson intervals assume independent images, not verified independent patients.",
+    "Scores are uncalibrated research scores, not individual disease probabilities.",
+    "No lesion localization or training of the full paper architecture.",
+    "Dataset and pretrained-weight terms require review before production use."
+  ]
+}

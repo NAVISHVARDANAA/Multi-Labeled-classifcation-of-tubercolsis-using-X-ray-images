@@ -1,6 +1,6 @@
 # Kaggle dataset candidates
 
-Checked 3 October 2026. No dataset downloaded or model trained in this release.
+Updated 4 October 2026. The public TB/normal archive was downloaded and used for a separate binary research baseline; see [the protocol](docs/TB-BASELINE.md) and [results](docs/TB-BASELINE-RESULTS.md). The full lesion pipeline remains untrained on real data.
 
 | Dataset | Useful stage | Limitation |
 | --- | --- | --- |

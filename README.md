@@ -34,6 +34,12 @@ The implementation keeps normal samples, detects exact pixel duplicates, validat
 
 The inference service requires a private token and a research evaluation report whose weight hashes and preprocessing contract match the loaded files. Images stream in memory with a 20 MB limit; source images are not saved. A research evaluation report is not clinical validation and has no automatic minimum medical performance guarantee.
 
+## Trained binary research baseline
+
+A separate frozen-ResNet18/logistic-head classifier was trained on the public Kaggle TB-labelled versus normal collection on 4 October 2026. It achieved **99.05% image-level accuracy on 839 held-out images**. A second classifier with the NLM source fully held out achieved **97.11% on 795 images**; that second result does not evaluate the exported primary model. The collection has source/class confounding and no verified patient mapping, so these are research results, not clinical accuracy.
+
+See [the training protocol](docs/TB-BASELINE.md) and [results](docs/TB-BASELINE-RESULTS.md). Trained weights are supplied separately in the delivered research package; binaries and X-ray images are excluded from Git. The binary model is deliberately separate from the existing lesion-pipeline API and public app.
+
 ## Mobile projects
 
 ```bash

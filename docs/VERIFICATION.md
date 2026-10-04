@@ -9,4 +9,7 @@
 - GitHub source commit `9589dca2b322d0fccc5e4dd56968590f81cf24fc` contains all 120 tracked files, with blob hashes and file modes matching the verified local source.
 - [GitHub Actions run 37202481534](https://github.com/NAVISHVARDANAA/Multi-Labeled-classifcation-of-tubercolsis-using-X-ray-images/actions/runs/37202481534) passed both jobs: web production build/Android asset sync and all 13 Python tests.
 
-Not verified: training on authorized patient data, external/clinical validation, Docker runtime build, native device behavior, signed mobile releases, and the manual Android/iOS native build workflows.
+- A separate TB-label binary baseline was trained on the real public Kaggle archive; [results](TB-BASELINE-RESULTS.md) document its image-level accuracy and limitations. The full paper pipeline remains separate and untrained on real lesion annotations.
+- Six additional baseline tests passed locally; total local checks now include 19 tests. The binary package was verified on all 839 test images and through the local prediction command.
+
+Not verified: real-data training of the full lesion pipeline, patient-separated or clinical validation, Docker runtime build, native device behavior, signed mobile releases, and the manual Android/iOS native build workflows.
