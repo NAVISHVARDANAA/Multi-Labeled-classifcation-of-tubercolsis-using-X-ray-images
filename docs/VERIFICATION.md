@@ -6,4 +6,7 @@
 - Official YOLOv5 v7.0 model raw export was traced and passed through the adapter with the expected Nx6 output contract. This verified export compatibility, not training accuracy.
 - Vite production build passed; Android and iOS assets/plugins synchronized successfully.
 
-Not verified: training on authorized patient data, external/clinical validation, Docker runtime build, native device behavior, signed mobile releases and actual GitHub Actions runs. The CI files are prepared but cannot execute in an empty remote repository while writes are blocked.
+- GitHub source commit `9589dca2b322d0fccc5e4dd56968590f81cf24fc` contains all 120 tracked files, with blob hashes and file modes matching the verified local source.
+- [GitHub Actions run 37202481534](https://github.com/NAVISHVARDANAA/Multi-Labeled-classifcation-of-tubercolsis-using-X-ray-images/actions/runs/37202481534) passed both jobs: web production build/Android asset sync and all 13 Python tests.
+
+Not verified: training on authorized patient data, external/clinical validation, Docker runtime build, native device behavior, signed mobile releases, and the manual Android/iOS native build workflows.

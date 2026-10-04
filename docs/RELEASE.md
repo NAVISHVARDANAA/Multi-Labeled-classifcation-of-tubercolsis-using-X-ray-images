@@ -6,7 +6,7 @@
 | Research ML | Dataset preparation, three training stages, export, evaluation, API and UI integration | Training on an authorized real dataset, independent scientific validation |
 | Android | Native project, local image flow, share sheet, CI debug APK workflow | Device testing, signed release AAB, Play Console submission |
 | iOS | Native project, local image flow, share sheet, privacy manifest, simulator workflow | macOS/device verification, signing, TestFlight and App Store submission |
-| Git | Importable history, source, workflows, documentation | Remote push while repository write permissions are blocked |
+| Git | Source and workflows published on GitHub; web and research CI passed | Signed releases and store publishing |
 
 Before store submission, configure developer accounts and signing, test image selection/export on devices, supply support contact and privacy URL, complete accurate privacy/health declarations and review claims against current store policies. This release cannot be advertised as diagnosing tuberculosis. A website preview, debug APK and simulator app are not store-approved releases.
 

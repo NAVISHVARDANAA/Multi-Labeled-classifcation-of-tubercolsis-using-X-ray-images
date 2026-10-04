@@ -1,16 +1,16 @@
-# Import the complete project into your empty GitHub repository
+# Get the published project
 
-The delivered ZIP contains source plus `cxr-complete.bundle`, a Git bundle with the `main` branch and commit history. No patient data, trained weights, secrets or signing keys are included.
-
-After downloading and extracting it, run outside an existing Git checkout:
+The complete source is now published on GitHub. Clone it to get the current source and history:
 
 ```bash
-git clone cxr-complete.bundle cxr-research
+git clone https://github.com/NAVISHVARDANAA/Multi-Labeled-classifcation-of-tubercolsis-using-X-ray-images.git cxr-research
 cd cxr-research
-git remote set-url origin https://github.com/NAVISHVARDANAA/Multi-Labeled-classifcation-of-tubercolsis-using-X-ray-images.git
-git push -u origin main
 ```
 
-Authenticate using your own GitHub account or GitHub Desktop. Do not paste a token into a chat. This push is for the currently empty repository; if it has acquired commits in the meantime, fetch and review them first. Never force-push to overwrite other work.
+No patient data, trained weights, secrets or signing keys are included. Follow the root README for installation and `TRAINING.md` for the separate dataset/model flow.
 
-Once imported, the CI workflow runs web and research software checks. Android testing APK and iOS simulator builds are manual workflows under Actions. They do not publish to stores and do not train models. Follow `TRAINING.md` for the separate dataset/model flow.
+The CI workflow checks web and research software. Android testing APK and iOS simulator builds are manual workflows under Actions. They do not publish to stores and do not train models.
+
+The earlier delivered ZIP also contains `cxr-complete.bundle`. This is an offline snapshot from before the GitHub upload; it has a different commit history. For offline inspection, run `git clone cxr-complete.bundle cxr-offline` outside an existing checkout. Use the GitHub clone for ongoing development. Do not force-push the older bundle over the published repository.
+
+Authenticate with your own GitHub account or GitHub Desktop when pushing changes. Do not paste a token into a chat.

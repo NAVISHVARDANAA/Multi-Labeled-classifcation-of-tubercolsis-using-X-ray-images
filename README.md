@@ -58,6 +58,6 @@ The smoke flow creates **synthetic test images** and temporary models, exercises
 
 ## Git and privacy
 
-Source excludes patient datasets, model binaries, secrets and signing keys. [docs/GIT-IMPORT.md](docs/GIT-IMPORT.md) explains importing the delivered Git bundle into the currently empty GitHub repository without force-pushing.
+Source excludes patient datasets, model binaries, secrets and signing keys. [docs/GIT-IMPORT.md](docs/GIT-IMPORT.md) explains cloning the published GitHub repository and using the earlier Git bundle as an offline snapshot.
 
 The public preview processes images on the device. A configured research server receives images only after explicit consent. Use de-identified images and remove identifying information burned into pixels; automatic de-identification is not provided. No clinical diagnosis or treatment decision should be based on this software.
