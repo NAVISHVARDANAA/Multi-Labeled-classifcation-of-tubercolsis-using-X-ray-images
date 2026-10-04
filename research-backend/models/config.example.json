@@ -1,0 +1,7 @@
+{
+  "model_version": "replace-with-validated-training-run",
+  "input_size": 640,
+  "equalize": false,
+  "classification_threshold": 0.5,
+  "lesion_labels": ["replace-with-your-dataset-labels"]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+models/*.torchscript
+models/config.json
+*.pt
+*.pth
+data/
+.streamlit/secrets.toml

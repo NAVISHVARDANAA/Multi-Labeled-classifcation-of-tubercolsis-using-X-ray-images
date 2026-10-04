@@ -1,0 +1,10 @@
+.git
+node_modules
+data
+runs
+artifacts
+android
+ios
+**/*.pt
+**/*.torchscript
+.env
