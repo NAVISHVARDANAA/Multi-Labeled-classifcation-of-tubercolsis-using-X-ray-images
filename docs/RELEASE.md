@@ -2,9 +2,9 @@
 
 | Area | Implemented | Not completed |
 | --- | --- | --- |
-| Web | Responsive image inspection, preprocessing, export, installable interface | Public medical inference |
+| Web | Image inspection, installable interface and on-device binary research inference | End-to-end browser/device inference QA, clinical validation |
 | Paper pipeline | Dataset preparation, three training stages, export, evaluation, API and UI integration | Training on a real lesion-annotated dataset, independent scientific validation |
-| Binary TB-label baseline | Real public-data training, image-level evaluation and local research export | Verified patient-separated validation, clinical validation, public inference integration |
+| Binary TB-label baseline | Real public-data training, image-level evaluation and local research export | Verified patient-separated validation, clinical validation, physical-device verification |
 | Android | Native project, local image flow, share sheet, CI debug APK workflow | Device testing, signed release AAB, Play Console submission |
 | iOS | Native project, local image flow, share sheet, privacy manifest, simulator workflow | macOS/device verification, signing, TestFlight and App Store submission |
 | Git | Source and workflows published on GitHub; web and research CI passed | Signed releases and store publishing |
