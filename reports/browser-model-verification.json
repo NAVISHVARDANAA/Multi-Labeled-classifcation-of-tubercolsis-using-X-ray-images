@@ -1,0 +1,1 @@
+{"engine":"onnxruntime-web 1.20.1 WASM, Node host","fixtures":8,"max_score_difference":1.1920928955078125e-7,"all_fixture_decisions_match":true,"source_model_sha256":"e9bf5e07306cfd50866454ac1406d815e6a23633cd71e135748bb28f3626a171","limits":"Numerical engine checks. End-to-end browser inference and physical devices remain unverified."}

@@ -1,0 +1,21 @@
+name: Prepare browser research model
+on: workflow_call
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r ml/browser-requirements.txt
+      - run: python scripts/build-browser-model.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-research-model
+          path: public/models/tb-baseline
+          retention-days: 14

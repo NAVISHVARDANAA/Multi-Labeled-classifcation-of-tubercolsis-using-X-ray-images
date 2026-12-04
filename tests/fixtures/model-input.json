@@ -1,0 +1,44 @@
+[
+  {
+    "width": 512,
+    "height": 512,
+    "mode": "gray",
+    "expected_gray_sha256": "acb519eeb258f279bbcfe70e5dedb469a7ef12b54aec0982c46038f0c9db58fc"
+  },
+  {
+    "width": 101,
+    "height": 203,
+    "mode": "rgb",
+    "expected_gray_sha256": "94d637665fc1b8a136d3ca9ad39a71ff4b24cb89985ea536db34d8f2234a22ec"
+  },
+  {
+    "width": 317,
+    "height": 149,
+    "mode": "rgb",
+    "expected_gray_sha256": "1220288f823e840eaf8868bed0de916284abcecf275ff4d31d3d1ca02a6b56fb"
+  },
+  {
+    "width": 17,
+    "height": 19,
+    "mode": "rgb",
+    "expected_gray_sha256": "eed57eb1cb003838aee3143f5b99a99d9515cbf8521d183768835ca1ac4436c8"
+  },
+  {
+    "width": 224,
+    "height": 224,
+    "mode": "rgb",
+    "expected_gray_sha256": "00ff7b422f7ae4da8bdbbaf676c83f3d4fb6bd85ef48f8931014564fd870afe0"
+  },
+  {
+    "width": 223,
+    "height": 224,
+    "mode": "gray",
+    "expected_gray_sha256": "765725b5ed934d842ba17a818aaf0a6f168f4877398d874c69f03a4a95cf9eb1"
+  },
+  {
+    "width": 224,
+    "height": 223,
+    "mode": "gray",
+    "expected_gray_sha256": "f38ae7ba8571ddbe1e9b5e474b5535ff7e812153e4724ddb235579c76b879d15"
+  }
+]

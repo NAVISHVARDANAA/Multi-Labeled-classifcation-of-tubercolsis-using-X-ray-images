@@ -1,9 +1,24 @@
 name: Build Android testing APK
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'research-model/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+      - '.github/workflows/browser-model.yml'
 permissions:
   contents: read
 jobs:
+  browser-model:
+    uses: ./.github/workflows/browser-model.yml
   android:
+    needs: browser-model
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,9 +30,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
       - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-research-model
+          path: public/models/tb-baseline
       - run: npm run build
       - run: npx cap sync android
       - run: chmod +x android/gradlew

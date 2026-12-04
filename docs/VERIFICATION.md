@@ -13,3 +13,10 @@
 - Six additional baseline tests passed locally; total local checks now include 19 tests. The binary package was verified on all 839 test images and through the local prediction command.
 
 Not verified: real-data training of the full lesion pipeline, patient-separated or clinical validation, Docker runtime build, native device behavior, signed mobile releases, and the manual Android/iOS native build workflows.
+
+## Free on-device export
+
+- Nine JavaScript preprocessing/result tests pass, including byte-exact Pillow reference fixtures.
+- The recovered original trained package and every frozen backbone tensor were verified before ONNX export. Native ONNX fixture differences were below 1e-5.
+- The actual ONNX Runtime Web WASM engine was tested on eight input fixtures against the original TorchScript model; [report](../reports/browser-model-verification.json). This is numerical verification, not a browser UI test.
+- The previous browser interface was inspected, but automatic approval review stopped the file-picker/inference test with a usage-limit error. End-to-end browser inference, mobile-device behaviour and offline behaviour remain unverified.

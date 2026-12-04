@@ -5,7 +5,10 @@ on:
 permissions:
   contents: read
 jobs:
+  browser-model:
+    uses: ./.github/workflows/browser-model.yml
   web:
+    needs: browser-model
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,6 +17,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-research-model
+          path: public/models/tb-baseline
+      - run: npm run test:web
       - run: npm run build
       - run: npx cap sync android
       - uses: actions/upload-artifact@v4

@@ -6,18 +6,21 @@ Implemented software flow:
 
 **Dataset review → patient-separated preparation/EDA → YOLOv5 proposals → Faster R-CNN refinement → normal/abnormal classifier → validation threshold → held-out evaluation → authenticated inference → lesion overlay and research report.**
 
-This is a new research baseline, not the original trained model or a clinically validated tuberculosis diagnosis product. No patient data, medical model weights, original 86% result, or app-store release is included.
+This is a new research baseline, not the original trained model or a clinically validated tuberculosis diagnosis product. No patient images, original 86% result or app-store release is included. The small learned binary head is tracked for reproducible export; full model binaries are generated during builds.
 
 ## Start the web app
 
-Node.js 22+:
+Node.js 22+ and Python 3.11+ for the one-time model export:
 
 ```bash
+pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r ml/browser-requirements.txt
+python scripts/build-browser-model.py
 npm ci
 npm run dev
 ```
 
-PNG/JPEG images are processed locally by default. Features include grayscale preview, intensity histogram, descriptive statistics, aspect-preserving padding, optional equalization, PNG/JSON exports and offline interface caching. The app does not automatically determine whether a selected file is a chest radiograph.
+The free version runs the trained binary research model on the device, using the same model on web, Android and iOS. See [free launch instructions](docs/FREE-LAUNCH.md). Initial use downloads about 55 MB; subsequent offline use depends on the model/runtime assets remaining cached. PNG/JPEG images are processed locally by default. Features include grayscale preview, intensity histogram, descriptive statistics, aspect-preserving padding, optional equalization, PNG/JSON exports and offline interface caching. The app does not automatically determine whether a selected file is a chest radiograph.
 
 ```bash
 npm run build
@@ -38,7 +41,7 @@ The inference service requires a private token and a research evaluation report 
 
 A separate frozen-ResNet18/logistic-head classifier was trained on the public Kaggle TB-labelled versus normal collection on 4 October 2026. It achieved **99.05% image-level accuracy on 839 held-out images**. A second classifier with the NLM source fully held out achieved **97.11% on 795 images**; that second result does not evaluate the exported primary model. The collection has source/class confounding and no verified patient mapping, so these are research results, not clinical accuracy.
 
-See [the training protocol](docs/TB-BASELINE.md) and [results](docs/TB-BASELINE-RESULTS.md). Trained weights are supplied separately in the delivered research package; binaries and X-ray images are excluded from Git. The binary model is deliberately separate from the existing lesion-pipeline API and public app.
+See [the training protocol](docs/TB-BASELINE.md) and [results](docs/TB-BASELINE-RESULTS.md). Trained weights are supplied separately in the delivered research package; binaries and X-ray images are excluded from Git. The binary model is separate from the lesion-pipeline API. The free public app now runs its ONNX export locally through WASM, without a paid inference server.
 
 ## Mobile projects
 
