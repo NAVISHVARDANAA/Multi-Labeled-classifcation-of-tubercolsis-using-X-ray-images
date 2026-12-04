@@ -3,7 +3,10 @@ on: workflow_dispatch
 permissions:
   contents: read
 jobs:
+  browser-model:
+    uses: ./.github/workflows/browser-model.yml
   ios:
+    needs: browser-model
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,6 +16,10 @@ jobs:
           cache: npm
       - run: xcodebuild -version
       - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-research-model
+          path: public/models/tb-baseline
       - run: npm run build
       - run: npx cap sync ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ios-build CODE_SIGNING_ALLOWED=NO build

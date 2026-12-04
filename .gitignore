@@ -27,3 +27,5 @@ ios-build/
 !research-backend/models/
 research-backend/models/*
 !research-backend/models/config.example.json
+public/models/
+public/ort/
