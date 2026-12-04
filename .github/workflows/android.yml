@@ -1,4 +1,4 @@
-name: Build Android testing APK
+name: Build Android testing APK and release bundle
 on:
   workflow_dispatch:
   pull_request:
@@ -44,6 +44,12 @@ jobs:
       - run: chmod +x android/gradlew
       - run: ./gradlew assembleDebug
         working-directory: android
+      - run: ./gradlew bundleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned-release-bundle
+          path: android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: android-testing-apk
